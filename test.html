@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire de contact</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px auto;
+            max-width: 600px;
+        }
+
+        .form-group {
+            margin-bottom: 1em;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.6em;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 0.6em 1.2em;
+            font-size: 1em;
+            background-color: #222;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #444;
+        }
+    </style>
+</head>
+<body>
+    <h2>Contactez-moi</h2>
+
+    <form id="contact-form">
+        <div class="form-group">
+            <label for="name">Nom complet</label>
+            <input type="text" id="name" name="name" required />
+        </div>
+
+        <div class="form-group">
+            <label for="email">Votre Email</label>
+            <input type="email" id="email" name="email" required />
+        </div>
+
+        <div class="form-group">
+            <label for="subject">Sujet</label>
+            <input type="text" id="subject" name="subject" required />
+        </div>
+
+        <div class="form-group">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+
+        <button type="submit">Envoyer</button>
+    </form>
+
+    <script>
+        document.getElementById("contact-form").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const userEmail = document.getElementById("email").value.trim();
+            const subject = document.getElementById("subject").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            if (!name || !userEmail || !subject || !message) {
+                alert("Veuillez remplir tous les champs.");
+                return;
+            }
+
+            try {
+                const confirmation = new FormData();
+                confirmation.append("destinataire", userEmail);
+                confirmation.append("sujet", "Merci pour votre message - Tiburce Ahouadi");
+                confirmation.append("contenu", `Bonjour ${name},\n\nMerci pour votre message ! Voici un récapitulatif :\nSujet : ${subject}\n\nMessage :\n${message}\n\nCordialement,\nTiburce Ahouadi`);
+
+                await fetch("https://zemindo-ai.vercel.app/mail/envoyer_mail", {
+                    method: "POST",
+                    body: confirmation
+                });
+
+                // 2. Copie à toi-même
+                const copie = new FormData();
+                copie.append("destinataire", "startetbrille@gmail.com"); // ← change si nécessaire
+                copie.append("sujet", `Nouveau message de ${name}`);
+                copie.append("contenu", `Nom : ${name}\nEmail : ${userEmail}\nSujet : ${subject}\n\nMessage :\n${message}`);
+
+                await fetch("https://zemindo-ai.vercel.app/mail/envoyer_mail", {
+                    method: "POST",
+                    body: copie
+                });
+
+                alert("Message envoyé avec succès !");
+                document.getElementById("contact-form").reset();
+            } catch (error) {
+                console.error("Erreur lors de l'envoi :", error);
+                alert("Une erreur est survenue. Vérifiez votre connexion ou réessayez plus tard.");
+            }
+        });
+    </script>
+</body>
+</html>
+

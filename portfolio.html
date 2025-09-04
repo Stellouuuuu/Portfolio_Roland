@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civil Engineer Portfolio - 3D Renderings & Architectural Visualization</title>
+    <meta name="description" content="Professional Civil Engineer specializing in 3D renderings and architectural visualization">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --background: 222.2 84% 4.9%;
+            --foreground: 210 40% 98%;
+            --muted: 217.2 32.6% 17.5%;
+            --muted-foreground: 215 20.2% 65.1%;
+            --primary: 262.1 83.3% 57.8%;
+            --primary-foreground: 210 40% 98%;
+            --secondary: 217.2 32.6% 17.5%;
+            --border: 217.2 32.6% 17.5%;
+            --gradient-primary: linear-gradient(135deg, hsl(262.1 83.3% 57.8%), hsl(292.1 70% 65%));
+            --gradient-hero: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(240 10% 8%) 50%, hsl(var(--background)) 100%);
+            --shadow-elegant: 0 10px 30px -10px hsla(262, 83%, 58%, 0.3);
+            --shadow-glow: 0 0 40px hsla(292, 70%, 65%, 0.4);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: hsl(var(--background));
+            color: hsl(var(--foreground));
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+        }
+
+        .nav.scrolled {
+            background: hsla(var(--background), 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid hsl(var(--border));
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: var(--gradient-primary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: hsl(var(--muted-foreground));
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: hsl(var(--primary));
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: hsl(var(--primary));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: hsl(var(--foreground));
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background-image: url('backgrd.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            overflow: hidden;
+            color: white;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* ✅ Assombrit légèrement pour lisibilité du texte */
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: hsl(var(--muted-foreground));
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: hsl(var(--primary-foreground));
+            box-shadow: var(--shadow-elegant);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: hsl(var(--foreground));
+            border: 1px solid hsl(var(--border));
+        }
+
+        .btn-outline:hover {
+            background: hsl(var(--muted));
+        }
+
+        .floating-element {
+            position: absolute;
+            background: hsla(var(--primary), 0.1);
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-1 {
+            width: 200px;
+            height: 200px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: hsl(var(--muted-foreground));
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Crée une grille avec 2 colonnes */
+    gap: 1rem; /* Espacement entre les éléments */
+}
+
+.skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background: hsl(var(--muted));
+    border-radius: 0.5rem;
+    border: 1px solid hsl(var(--border));
+}
+
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            padding: 1.5rem;
+            background: hsl(var(--muted));
+            border-radius: 0.5rem;
+            border: 1px solid hsl(var(--border));
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-elegant);
+        }
+
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+        }
+
+        /* Projects Section */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            color: hsl(var(--muted-foreground));
+            border: 1px solid hsl(var(--border));
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: hsl(var(--primary));
+            color: hsl(var(--primary-foreground));
+            border-color: hsl(var(--primary));
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: hsl(var(--muted));
+            border-radius: 0.5rem;
+            border: 1px solid hsl(var(--border));
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-description {
+            color: hsl(var(--muted-foreground));
+            margin-bottom: 1rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: hsla(var(--primary), 0.2);
+            color: hsl(var(--primary));
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Videos Section */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 0 1rem;
+            }
+
+            .video-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            }
+
+            .video-card:hover {
+            transform: translateY(-5px);
+            }
+
+            .video-embed {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: none;
+            display: block;
+            }
+
+            .video-content {
+            padding: 1rem;
+            }
+
+            .video-content h4 {
+            margin: 0.5rem 0;
+            font-size: 1.2rem;
+            }
+
+            .video-content p {
+            font-size: 0.95rem;
+            color: hsl(var(--muted-foreground));
+            }
+
+        /* Contact Section */
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: hsl(var(--foreground));
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: 0.75rem;
+            background: hsl(var(--muted));
+            border: 1px solid hsl(var(--border));
+            border-radius: 0.5rem;
+            color: hsl(var(--foreground));
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: hsl(var(--primary));
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            background: hsl(var(--background));
+            border-top: 1px solid hsl(var(--border));
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-text {
+            color: hsl(var(--muted-foreground));
+        }
+
+        .footer-heart {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: hsl(var(--muted-foreground));
+        }
+
+        .heart {
+            color: hsl(var(--primary));
+            fill: currentColor;
+        }
+
+        .lightbox {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 80vh;
+  display: block;
+  margin: auto;
+  border-radius: 8px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.lightbox-controls {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.lightbox-controls button {
+  background: white;
+  border: none;
+  padding: 10px 20px;
+  margin: 0 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: hsl(var(--background));
+                border: 1px solid hsl(var(--border));
+                border-radius: 0.5rem;
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="container nav-container">
+            <div class="logo">Roland Portfolio</div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Acceuil</a></li>
+                <li><a href="#about" class="nav-link">À propos</a></li>
+                <li><a href="#projects" class="nav-link">Projets</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobile-toggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="floating-element floating-1"></div>
+        <div class="floating-element floating-2"></div>
+        <div class="container hero-content">
+            <h1>Ingénieur civil et expert en visualisation 3D</h1>
+            <p>
+                Transformation de concepts architecturaux en rendus 3D époustouflants et visualisations immersives. Spécialisé dans les projets résidentiels, les bâtiments commerciaux et la narration architecturale.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">Voir mon travail</a>
+                <a href="#about" class="btn btn-outline">Voir plus</a>
+            </div>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToSection('#about')">
+            ↓
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">À propos de moi</h2>
+            <p class="section-subtitle">
+                Passionné par la création de liens entre la précision de l'ingénierie et la vision artistique grâce à une technologie 3D de pointe.            </p>
+            
+            <div class="about-content">
+                <div>
+                    <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Expertise professionnelle</h3>
+                    <p style="color: hsl(var(--muted-foreground)); margin-bottom: 1.5rem;">
+                        Je fusionne expertise technique et visualisation 3D avancée. Mon objectif est de créer des projets de construction innovants, illustrés par des rendus 3D immersifs pour vous offrir une vision claire avant la réalisation.
+                    </p>
+                    
+                    <h4 style="margin-bottom: 1rem;">Compétences techniques</h4>
+                    <div class="skills-grid">
+                        
+                        <div class="skill-item">
+                            <span>AutoCAD</span>
+                            <span style="color: blueviolet;">Avancé</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>SketchUp</span>
+                            <span style="color: blueviolet;">Expert</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Revit</span>
+                            <span style="color: blueviolet;">Avancé</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Photoshop</span>
+                            <span style="color: blueviolet;">Avancé</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Montage vidéo</span>
+                            <span style="color: blueviolet;">Intermédiaire</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Twinmotion</span>
+                            <span style="color: blueviolet;">Expert</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Advance conccret</span>
+                            <span style="color: blueviolet;">Avancé</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Avance Steel</span>
+                            <span style="color: blueviolet;">Expert</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Robot Structural Analysis</span>
+                            <span style="color: blueviolet;">Expert</span>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <span>Covadis</span>
+                            <span style="color: blueviolet;">Expert</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>MapsSource</span>
+                            <span style="color: blueviolet;">Expert</span>
+                        </div>
+                        <div class="skill-item">
+                            <span>Google Earth Pro</span>
+                            <span style="color: blueviolet;">Expert</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Ce que j'offre</h3>
+                    <ul style="color: hsl(var(--muted-foreground)); list-style: none; padding: 0;">
+                        <li style="margin-bottom: 0.5rem;">✓ Rendus extérieurs 3D photoréalistes</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Visualisation et mise en scène intérieures</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Animation architecturale et visites guidées</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Expériences de réalité virtuelle</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Consultation en ingénierie structurelle</li>
+                        <li style="margin-bottom: 0.5rem;">✓ Documents de construction</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏗️</div>
+                    <h3 style="margin-bottom: 0.5rem;">Précision structurelle</h3>
+                    <p style="color: hsl(var(--muted-foreground));">La précision de l'ingénierie rencontre la vision artistique dans chaque rendu</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎥</div>
+                    <h3 style="margin-bottom: 0.5rem;">Production vidéo</h3>
+                    <p style="color: hsl(var(--muted-foreground));">Visites architecturales cinématographiques et vidéos promotionnelles</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 style="margin-bottom: 0.5rem;">Livraison rapide</h3>
+                    <p style="color: hsl(var(--muted-foreground));">Délai d'exécution rapide sans compromis sur la qualité</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section" style="background: hsl(var(--muted));">
+        <div class="container">
+            <h2 class="section-title">Projets en vedette</h2>
+            <p class="section-subtitle">
+                Une vitrine de mes derniers rendus 3D et visualisations architecturales            </p>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tous les projets</button>
+                <button class="filter-btn" data-filter="residential">Residentiels</button>
+                <button class="filter-btn" data-filter="commercial">Commercial</button>
+                <button class="filter-btn" data-filter="interior">Interieur</button>
+            </div>
+
+            <div class="projects-grid" id="projects-grid">
+                <div class="project-card" data-category="residential">
+                    <img src="Projet 1/Image2.png" alt="Modern Villa" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Extérieur de villa moderne</h3>
+                        <p class="project-description">
+                            Rendu photoréaliste d'une villa résidentielle contemporaine mettant l'accent sur l'éclairage naturel et l'intégration paysagère.                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">3ds Max</span>
+                            <span class="tech-tag">V-Ray</span>
+                            <span class="tech-tag">Photoshop</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="btn btn-primary open-lightbox"
+                                data-images='["Projet 1/Image2.png", "Projet 1/Image3.png", "Projet 1/Image4.png"]'>
+                                Voir le projet
+                            </a>                            <!-- <a href="#" class="btn btn-outline" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Regarder la Video</a> -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="commercial">
+                    <img src="Projet 2/Image3.png" alt="Office Complex" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Complexe de bureaux corporatifs</h3>
+                        <p class="project-description">
+                            Large-scale commercial visualization featuring glass facades and urban integration with detailed lighting study.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Revit</span>
+                            <span class="tech-tag">3ds Max</span>
+                            <span class="tech-tag">Corona</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="btn btn-primary open-lightbox"
+                                data-images='["Projet 2/Image3.png", "Projet 2/Image14.png", "Projet 2/Image15.png"]'>
+                                Voir le projet
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-category="interior">
+                    <img src="Projet 3/Image2.png" alt="Modern Interior" class="project-image">
+                    <div class="project-content">
+                        <h3 class="project-title">Luxury Interior Design</h3>
+                        <p class="project-description">
+                            High-end residential interior visualization with custom furniture design and atmospheric lighting.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">SketchUp</span>
+                            <span class="tech-tag">V-Ray</span>
+                            <span class="tech-tag">Photoshop</span>
+                        </div>
+                        <div class="project-actions">
+                            <a href="#" class="btn btn-primary open-lightbox"
+                                data-images='["Projet 3/Image2.png", "Projet 3/Image5.png", "Projet 3/Image11_000.png"]'>
+                                Voir le projet
+                            </a>                            <!-- <a href="#" class="btn btn-outline" style="font-size: 0.9rem; padding: 0.5rem 1rem;">Regarder la Video</a> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Showcase -->
+            <div style="margin-top: 4rem;">
+                <h3 style="text-align: center; font-size: 2rem; margin-bottom: 2rem; background: var(--gradient-primary); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    Vitrine vidéo
+                </h3>
+                <div class="videos-grid">
+                    <div class="video-card">
+                    <iframe class="video-embed" src="https://www.youtube.com/embed/U3xknjMHUF0" title="Project Video 1" allowfullscreen></iframe>
+                    <div class="video-content">
+                        <h4>Procédure résidentielle</h4>
+                        <p>Visualisation architecturale d'une maison moderne</p>
+                    </div>
+                    </div>
+
+                    <div class="video-card">
+                    <iframe class="video-embed" src="https://www.youtube.com/embed/hjplg-Fzh14" title="Project Video 2" allowfullscreen></iframe>
+                    <div class="video-content">
+                        <h4>Complexe commercial</h4>
+                        <p>Présentation dynamique d’un projet mixte</p>
+                    </div>
+                    </div>
+
+                    <div class="video-card">
+                    <iframe class="video-embed" src="https://www.youtube.com/embed/watch?v=3xLaqkB7Afc" title="Project Video 3" allowfullscreen></iframe>
+                    <div class="video-content">
+                        <h4>Formation JavaScript</h4>
+                        <p>Visualisation architecturale d'une maison au bord de la mer</p>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Travaillons ensemble</h2>
+            <p class="section-subtitle">
+                Prêt à donner vie à votre vision architecturale ? Contactez-nous pour une consultation.            </p>
+
+            <div class="contact-content">
+                <form class="contact-form" id="contact-form" method="POST">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Nom</label>
+                        <input type="text" id="name" name="name" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" name="email" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Sujet</label>
+                        <input type="text" id="subject" name="subject" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" name="message" class="form-textarea" placeholder="Parlez-moi de votre projet..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="justify-self: center;">Envoyer Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">© Portfolio d'ingénieur civil 2025. Tous droits réservés.</div>
+                <div class="footer-heart">
+                    <span>Fait avec</span>
+                    <span class="heart">♥</span>
+                    <span>par Stella GBAGUIDI</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+   <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <span class="close-btn">&times;</span>
+      <img src="" id="lightbox-image" alt="Image en grand">
+      <div class="lightbox-controls">
+        <button id="prev-btn">⟨</button>
+        <button id="next-btn">⟩</button>
+      </div>
+    </div>
+  </div>
+
+    <script>
+        // Navigation scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        function scrollToSection(href) {
+            const target = document.querySelector(href);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+                navMenu.classList.remove('active');
+            }
+        }
+
+        // Add click events to navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                scrollToSection(href);
+            });
+        });
+
+        // Project filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Filter projects
+                projectCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate elements on scroll
+        document.querySelectorAll('.project-card, .feature-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-image");
+        const closeBtn = document.querySelector(".close-btn");
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+
+        let currentIndex = 0;
+        let images = [];
+
+        document.querySelectorAll(".open-lightbox").forEach(btn => {
+        btn.addEventListener("click", e => {
+            e.preventDefault();
+            images = JSON.parse(btn.getAttribute("data-images"));
+            currentIndex = 0;
+            showImage(currentIndex);
+            lightbox.style.display = "flex";
+        });
+        });
+
+        function showImage(index) {
+        lightboxImg.src = images[index];
+        }
+
+        closeBtn.addEventListener("click", () => {
+        lightbox.style.display = "none";
+        });
+
+        prevBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        showImage(currentIndex);
+        });
+
+        nextBtn.addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % images.length;
+        showImage(currentIndex);
+        });
+
+        window.addEventListener("keydown", e => {
+        if (e.key === "Escape") lightbox.style.display = "none";
+        if (e.key === "ArrowRight") nextBtn.click();
+        if (e.key === "ArrowLeft") prevBtn.click();
+        });
+
+
+        document.getElementById("contact-form").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const userEmail = document.getElementById("email").value.trim();
+            const subject = document.getElementById("subject").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            if (!name || !userEmail || !subject || !message) {
+                alert("Veuillez remplir tous les champs.");
+                return;
+            }
+
+            // 1. Message de confirmation à l’utilisateur
+            const userFormData = new FormData();
+            userFormData.append("destinataire", userEmail);
+            userFormData.append("sujet", "Confirmation de votre demande - Roland DOUTE");
+            userFormData.append("contenu", `Cher(e) ${name},\n\nMerci pour votre message. Nous avons bien reçu votre message et vous recontacterons sous peu.\n\nVoici votre message pour référence :\n"${message}"\n\nCordialement,\nRoland DOUTE`);
+
+            // 2. Message à l’adresse fixe (par exemple : ton adresse)
+            const adminFormData = new FormData();
+            adminFormData.append("destinataire", "douteroland30@gmail.com"); // Remplace par ton adresse
+            adminFormData.append("sujet", `Nouveau message depuis le formulaire : ${subject}`);
+            adminFormData.append("contenu", `Nom : ${name}\nEmail : ${userEmail}\nSujet : ${subject}\nMessage :\n${message}`);
+
+            try {
+                const [userResponse, adminResponse] = await Promise.all([
+                    fetch("https://zemindo-ai.vercel.app/mail/envoyer_mail", {
+                        method: "POST",
+                        body: userFormData
+                    }),
+                    fetch("https://zemindo-ai.vercel.app/mail/envoyer_mail", {
+                        method: "POST",
+                        body: adminFormData
+                    })
+                ]);
+
+                if (userResponse.ok && adminResponse.ok) {
+                    alert("Message envoyé avec succès !");
+                    document.getElementById("contact-form").reset();
+                } else {
+                    alert("Une erreur est survenue lors de l'envoi.");
+                }
+            } catch (error) {
+                console.error("Erreur réseau :", error);
+                alert("Erreur réseau. Vérifiez votre connexion.");
+            }
+        });
+    </script>
+</body>
+</html>
